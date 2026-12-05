@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whole-House Water Filtration and Softening</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F3F8FB;--surface:#FFFFFF;--ink:#14232F;--muted:#4A5B68;--navy:#0A3D62;--aqua:#0E7FB0;--tint:#DCEEF7;--line:#CFE0EA;--on-navy:#FFFFFF;--tank:#1F6FD0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A23;--surface:#15262F;--ink:#E8F1F6;--muted:#A9BCC8;--navy:#0A2F4A;--aqua:#5CC3EE;--tint:#183544;--line:#25414F;--on-navy:#FFFFFF;--tank:#3B8BE8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A23;--surface:#15262F;--ink:#E8F1F6;--muted:#A9BCC8;--navy:#0A2F4A;--aqua:#5CC3EE;--tint:#183544;--line:#25414F;--on-navy:#FFFFFF;--tank:#3B8BE8;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;line-height:1.12;margin:0}
+a{color:var(--aqua)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,38px);color:var(--ink);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.bar{background:var(--aqua);color:#04202F;text-align:center;padding:10px 16px;font-weight:600;font-size:15px}
+.bar[hidden]{display:none}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font:800 19px Sora,Arial,sans-serif;color:var(--on-navy);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--on-navy);text-decoration:none;font-size:15px;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--aqua);color:#04202F;border:2px solid var(--aqua)}
+.btn.alt{background:transparent;color:var(--on-navy);border-color:var(--on-navy)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.hero{background:var(--navy);color:var(--on-navy);padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;margin-bottom:18px}
+.hero p{font-size:19px;max-width:52ch;margin:0 0 28px;color:#D6E8F2}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.prod{display:flex;flex-direction:column;gap:14px}
+.prod .vis{background:var(--tint);border-radius:10px;display:flex;gap:10px;align-items:flex-end;justify-content:center;padding:18px 10px 0;min-height:200px}
+.prod ul{margin:0;padding-left:20px}
+.price{margin-top:auto;font:800 24px Sora,Arial,sans-serif;color:var(--navy)}
+:root[data-theme="dark"] .price{color:var(--aqua)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--aqua)}}
+.tag{font-size:14px;font-weight:600;color:var(--aqua)}
+.stage{border-left:4px solid var(--aqua)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:0}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:500}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--aqua);color:#04202F;font:800 16px/36px Sora,Arial,sans-serif;text-align:center}
+.contact{background:var(--navy);color:var(--on-navy)}
+.contact h2{color:var(--on-navy)}
+.contact .lead{color:#D6E8F2}
+.cbox{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.todo{opacity:.85;font-style:italic}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}nav a{padding:12px 8px}section{padding:48px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ov{position:fixed;inset:0;z-index:100;background:rgba(5,15,22,.75);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.ov[hidden]{display:none}
+.panel{max-width:820px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:14px;padding:22px}
+.panel.sm{max-width:380px;margin-top:12vh}
+.panel h2{font-size:24px}.panel h3{font-size:18px;margin:22px 0 8px}
+.panel label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.panel input[type=text],.panel input[type=password],.panel input[type=number],.panel textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.panel textarea{min-height:90px}
+.panel .hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.pblock{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:#B3261E;border-color:#B3261E}
+.msg{margin-top:14px;font-weight:600;min-height:24px}
+
+.fsec{background:var(--surface)}
+.flwrap{overflow:hidden;border:1px solid var(--line);margin:0 auto;background:#fff}
+.flier{transform-origin:top left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.flier *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+ body>*:not(.ov){display:none!important}
+ .ov{position:static!important;background:none!important;padding:0!important;overflow:visible!important}
+ .panel{max-width:none!important;padding:0!important;background:none!important;margin:0!important}
+ .noprint,.flwrap:not(.pr),.panel>h2{display:none!important}
+ .fitem:not(:has(.pr)){display:none!important}
+ .flwrap.pr{width:794px!important;height:1123px!important;border:0;margin:0}
+ .flwrap.pr .flier{transform:none!important}
+ @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="announce" hidden></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" id="brand"></a>
+  <nav aria-label="Main"><a href="#products">Products</a><a href="#how">How it works</a><a href="#who">Who we serve</a><a href="#fliers">Fliers</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1 id="headline"></h1>
+    <p id="sub"></p>
+    <div class="cta"><a class="btn" href="#contact" id="cta1">Get a quote</a><a class="btn alt" href="#products">See the set-ups</a></div>
+  </div>
+  <div class="art" id="art" aria-hidden="true"></div>
+</div></div>
+
+<section id="benefits"><div class="wrap">
+  <h2>What you get at the tap</h2>
+  <p class="lead">Cleaner, clearer, softer and better-tasting water throughout your home or business.</p>
+  <div class="grid g3" id="benefitList"></div>
+</div></section>
+
+<section id="products" style="background:var(--surface)"><div class="wrap">
+  <h2>Our water treatment set-ups</h2>
+  <p class="lead">Heavy-duty FRP systems for deep well, municipal and other water supplies.</p>
+  <div class="grid g2" id="productList"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How the system works</h2>
+  <p class="lead">Each part has one job, and together they treat the water before it reaches your taps.</p>
+  <div class="grid g3" id="stageList"></div>
+</div></section>
+
+<section id="who" style="background:var(--surface)"><div class="wrap">
+  <h2>Who we serve</h2>
+  <ul class="chips" id="whoList"></ul>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>How we work with you</h2>
+  <ol class="steps" id="stepList"></ol>
+</div></section>
+
+<section id="fliers" class="fsec"><div class="wrap">
+  <h2>Download our fliers</h2>
+  <p class="lead">Print-ready fliers with our set-ups and contact details. Save them as an image or PDF to share or print.</p>
+  <button class="btn" id="openFliers" type="button">View and download fliers</button>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Talk to us about your water</h2>
+  <p class="lead">Tell us your water source and we will recommend the right set-up.</p>
+  <div class="cbox" id="contactBtns"></div>
+  <p id="addr" style="margin-top:20px"></p>
+</div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK TO UPDATE THE WEBSITE.
+   Change the text between the quotation marks, then republish.
+   Leave a value as "" to hide it (for example price or announcement).
+   ============================================================ */
+const CONFIG = {
+  companyName: "Your Company Name",
+  announcement: "",            // e.g. "Free site assessment this month". Leave "" to hide.
+  headline: "Clean, soft water in every tap.",
+  subheadline: "Our Premium Dual FRP Water Treatment System combines filtration and water softening for cleaner, clearer, better-tasting water throughout your home.",
+  contact: {
+    phone: "",                 // e.g. "0917 123 4567"
+    viber: "",                 // number, same format
+    email: "",
+    facebook: "",              // full link, e.g. "https://facebook.com/yourpage"
+    address: ""
+  },
+  benefits: [
+    { title: "No more odors or chlorine", text: "Activated carbon filtration reduces unpleasant smells and chlorine taste." },
+    { title: "Softer water", text: "The water softener tank reduces hardness-causing minerals." },
+    { title: "Clearer water", text: "4-stage sediment and carbon filtration catches particles and sediment." }
+  ],
+  products: [
+    {
+      name: "2 FRP 10 x 54 Digital Set-Up",
+      tag: "Heavy-duty multimedia",
+      tanks: 2, brine: true,
+      features: ["Activated carbon tank and water softener tank", "Digital control", "Brine tank included", "4-stage, 20\" slim-type filtration", "2 pcs wrench and 4 pcs filter cartridges"],
+      price: ""                // e.g. "PHP 00,000"; "" shows "Ask for a quote"
+    },
+    {
+      name: "1 FRP 10 x 54 Manual GAC Set-Up",
+      tag: "Heavy-duty multimedia",
+      tanks: 1, brine: false,
+      features: ["Single GAC filtration tank", "Manual control", "4-stage, 20\" slim-type filtration", "2 pcs wrench and 4 pcs filter cartridges"],
+      price: ""
+    }
+  ],
+  stages: [
+    { title: "Activated Carbon Tank", text: "Reduces chlorine, odors and taste problems." },
+    { title: "Water Softener Tank", text: "Reduces hardness-causing minerals that leave scale and dull laundry." },
+    { title: "4-Stage Sediment and Carbon Filtration", text: "Removes sediment and fine particles for clearer water." }
+  ],
+  who: ["Residential homes", "Deep well water supply", "Municipal water supply", "Apartments and villas", "Restaurants and small businesses", "Laundry and car wash applications"],
+  steps: [
+    { title: "Consultation", text: "We learn about your water source and what you need." },
+    { title: "Recommendation", text: "We suggest the right set-up and capacity." },
+    { title: "Delivery and installation", text: "We set up the system at your site." },
+    { title: "After-sales support", text: "Filter replacements, servicing and advice when you need them." }
+  ]
+};
+/* ============================ end of editable block ============================ */
+
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const tank = '<svg width="78" height="210" viewBox="0 0 86 250" role="img" aria-label="FRP tank"><rect x="22" y="4" width="42" height="14" rx="3" fill="#0A3D62"/><rect x="10" y="18" width="66" height="196" rx="33" fill="var(--tank)"/><rect x="26" y="70" width="34" height="46" rx="3" fill="#fff" opacity=".85"/><rect x="14" y="214" width="58" height="26" rx="4" fill="#1a2433"/></svg>';
+const brine = '<svg width="74" height="100" viewBox="0 0 90 120" role="img" aria-label="Brine tank"><rect x="4" y="4" width="82" height="14" rx="4" fill="#1a2433"/><rect x="8" y="18" width="74" height="96" rx="8" fill="var(--tank)"/></svg>';
+let DATA = clone(CONFIG);
+
+function render(C){
+  document.title = C.companyName + " | Water Filtration and Softening";
+  $("brand").textContent = C.companyName;
+  $("headline").textContent = C.headline;
+  $("sub").textContent = C.subheadline;
+  $("foot").textContent = "© " + new Date().getFullYear() + " " + C.companyName + ". All rights reserved.";
+  $("announce").textContent = C.announcement; $("announce").hidden = !C.announcement;
+  $("art").innerHTML = tank + tank + brine;
+  $("benefitList").innerHTML = C.benefits.map(b => `<div class="card"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`).join("");
+  $("productList").innerHTML = C.products.map(p => `
+    <article class="card prod"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.name)}</h3>
+    <div class="vis">${tank.repeat(p.tanks || 1)}${p.brine ? brine : ""}</div>
+    <ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <div class="price">${p.price ? esc(p.price) : "Ask for a quote"}</div>
+    <a class="btn" href="#contact">Inquire about this set-up</a></article>`).join("");
+  $("stageList").innerHTML = C.stages.map(s => `<div class="card stage"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
+  $("whoList").innerHTML = C.who.map(w => `<li>${esc(w)}</li>`).join("");
+  $("stepList").innerHTML = C.steps.map(s => `<li><div><strong>${esc(s.title)}</strong><br><span style="color:var(--muted)">${esc(s.text)}</span></div></li>`).join("");
+  const k = C.contact, btns = [];
+  if (k.phone) btns.push(`<a class="btn" href="tel:${esc(k.phone.replace(/[^\d+]/g,''))}">Call ${esc(k.phone)}</a>`);
+  if (k.viber) btns.push(`<a class="btn alt" href="viber://chat?number=${encodeURIComponent(k.viber.replace(/[^\d+]/g,''))}">Message on Viber</a>`);
+  if (k.email) btns.push(`<a class="btn alt" href="mailto:${esc(k.email)}">Email us</a>`);
+  if (k.facebook) btns.push(`<a class="btn alt" href="${esc(k.facebook)}" rel="noopener">Facebook page</a>`);
+  $("contactBtns").innerHTML = btns.length ? btns.join("") : '<p class="todo">Contact buttons will appear here once contact details are added.</p>';
+  $("addr").textContent = k.address || "";
+}
+render(DATA);
+/* Load saved content (data.json) published by the admin panel, if it exists */
+fetch("data.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.companyName) { DATA = Object.assign(clone(CONFIG), j); render(DATA); }
+}).catch(() => {});
+
+/* ===== Hidden admin: click the company name 5 times ===== */
+const DEFAULT_HASH = "340e6ae5b5f2b86e54ccc312ddeaa48892ebce0ba7e3fdeeb670d0399cf87289";
+const sha = async s => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("wfs-salt:" + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); };
+const lines = t => t.split("\n").map(x => x.trim()).filter(Boolean);
+const toPairs = a => a.map(x => x.title + " | " + x.text).join("\n");
+const fromPairs = t => lines(t).map(l => { const i = l.indexOf("|"); return i < 0 ? {title: l, text: ""} : {title: l.slice(0,i).trim(), text: l.slice(i+1).trim()}; });
+const store = { get(){ try { return JSON.parse(localStorage.getItem("wfs_gh") || "{}"); } catch(e){ return {}; } }, set(v){ try { localStorage.setItem("wfs_gh", JSON.stringify(v)); } catch(e){} }, clear(){ try { localStorage.removeItem("wfs_gh"); } catch(e){} } };
+
+let clicks = 0, timer;
+$("brand").addEventListener("click", e => {
+  e.preventDefault(); window.scrollTo({top: 0});
+  clicks++; clearTimeout(timer); timer = setTimeout(() => clicks = 0, 3000);
+  if (clicks >= 5) { clicks = 0; openLogin(); }
+});
+
+function overlay(inner, small){
+  const o = document.createElement("div"); o.className = "ov"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true");
+  o.innerHTML = `<div class="panel${small ? " sm" : ""}">${inner}</div>`; document.body.appendChild(o); return o;
+}
+function openLogin(){
+  if (document.querySelector(".ov")) return;
+  const o = overlay(`<h2>Admin sign in</h2><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><div class="msg" id="lmsg" role="status"></div><div class="bar2"><button class="btn" id="lgo">Sign in</button><button class="btn ghost" id="lno">Cancel</button></div>`, true);
+  const pw = o.querySelector("#pw"); pw.focus();
+  const go = async () => {
+    const h = await sha(pw.value);
+    if (h === (DATA.adminHash || DEFAULT_HASH)) { o.remove(); openAdmin(); }
+    else { o.querySelector("#lmsg").textContent = "Wrong password. Try again."; pw.value = ""; }
+  };
+  o.querySelector("#lgo").onclick = go; o.querySelector("#lno").onclick = () => o.remove();
+  pw.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+}
+
+function prodHTML(p){
+  return `<div class="pblock"><div class="row"><div><label>Product name</label><input type="text" class="pn" value="${esc(p.name)}"></div><div><label>Label above name</label><input type="text" class="pt" value="${esc(p.tag)}"></div><div><label>Price (leave empty for “Ask for a quote”)</label><input type="text" class="pp" value="${esc(p.price)}"></div><div><label>Number of tanks drawn (1 to 4)</label><input type="number" class="pk" min="1" max="4" value="${p.tanks || 1}"></div></div>
+  <label><input type="checkbox" class="pb"${p.brine ? " checked" : ""}> Show brine tank</label>
+  <label>Features (one per line)</label><textarea class="pf">${esc(p.features.join("\n"))}</textarea>
+  <div class="bar2"><button type="button" class="btn danger prm">Remove this product</button></div></div>`;
+}
+function openAdmin(){
+  const C = DATA, k = C.contact, g = store.get();
+  const loc = location.hostname.endsWith(".github.io") ? {owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || ""} : {owner: "", repo: ""};
+  const o = overlay(`
+  <h2>Admin: edit your website</h2>
+  <p class="hint">Change the details, press “Apply preview” to check them, then “Publish to GitHub”.</p>
+  <h3>Business</h3>
+  <label>Company name</label><input type="text" id="a_name" value="${esc(C.companyName)}">
+  <label>Announcement banner (leave empty to hide)</label><input type="text" id="a_ann" value="${esc(C.announcement)}">
+  <label>Headline</label><input type="text" id="a_head" value="${esc(C.headline)}">
+  <label>Sub-headline</label><textarea id="a_sub">${esc(C.subheadline)}</textarea>
+  <h3>Contact information</h3>
+  <div class="row"><div><label>Phone</label><input type="text" id="a_phone" value="${esc(k.phone)}"></div><div><label>Viber number</label><input type="text" id="a_viber" value="${esc(k.viber)}"></div><div><label>Email</label><input type="text" id="a_email" value="${esc(k.email)}"></div><div><label>Facebook page link</label><input type="text" id="a_fb" value="${esc(k.facebook)}"></div></div>
+  <label>Address</label><input type="text" id="a_addr" value="${esc(k.address)}">
+  <h3>Products</h3><div id="plist">${C.products.map(prodHTML).join("")}</div>
+  <button type="button" class="btn ghost" id="padd">Add a product</button>
+  <h3>Page sections</h3>
+  <label>Benefits (one per line: Title | Description)</label><textarea id="a_ben">${esc(toPairs(C.benefits))}</textarea>
+  <label>How it works (one per line: Title | Description)</label><textarea id="a_stg">${esc(toPairs(C.stages))}</textarea>
+  <label>Who we serve (one per line)</label><textarea id="a_who">${esc(C.who.join("\n"))}</textarea>
+  <label>Our process (one per line: Title | Description)</label><textarea id="a_stp">${esc(toPairs(C.steps))}</textarea>
+  <h3>Publish settings</h3>
+  <p class="hint">To save changes for all visitors, this page writes a file called data.json to your GitHub repository. Create a token at GitHub, Settings, Developer settings, Fine-grained tokens, limited to this one repository with Contents set to Read and write.</p>
+  <div class="row"><div><label>GitHub username</label><input type="text" id="g_owner" value="${esc(g.owner || loc.owner)}"></div><div><label>Repository name</label><input type="text" id="g_repo" value="${esc(g.repo || loc.repo)}"></div><div><label>Branch (usually main)</label><input type="text" id="g_branch" value="${esc(g.branch || "main")}"></div></div>
+  <label>GitHub token</label><input type="password" id="g_token" value="${esc(g.token || "")}" autocomplete="off">
+  <label><input type="checkbox" id="g_rem"${g.token ? " checked" : ""}> Remember the token on this device only</label>
+  <h3>Change admin password</h3>
+  <label>New password (at least 6 characters)</label><input type="password" id="a_newpw" autocomplete="new-password">
+  <div class="msg" id="amsg" role="status"></div>
+  <div class="bar2"><button class="btn ghost" id="b_apply">Apply preview</button><button class="btn" id="b_pub">Publish to GitHub</button><button class="btn ghost" id="b_dl">Download data.json</button><button class="btn ghost" id="b_close">Close</button></div>`);
+  const msg = t => o.querySelector("#amsg").textContent = t;
+  const v = id => o.querySelector("#" + id).value.trim();
+  const collect = () => {
+    const d = {companyName: v("a_name") || "Your Company Name", announcement: v("a_ann"), headline: v("a_head"), subheadline: v("a_sub"),
+      contact: {phone: v("a_phone"), viber: v("a_viber"), email: v("a_email"), facebook: v("a_fb"), address: v("a_addr")},
+      benefits: fromPairs(v("a_ben")), stages: fromPairs(v("a_stg")), who: lines(v("a_who")), steps: fromPairs(v("a_stp")),
+      products: [...o.querySelectorAll(".pblock")].map(b => ({name: b.querySelector(".pn").value.trim(), tag: b.querySelector(".pt").value.trim(), price: b.querySelector(".pp").value.trim(), tanks: Math.max(1, Math.min(4, parseInt(b.querySelector(".pk").value) || 1)), brine: b.querySelector(".pb").checked, features: lines(b.querySelector(".pf").value)}))};
+    if (DATA.adminHash) d.adminHash = DATA.adminHash;
+    return d;
+  };
+  const apply = async () => {
+    const pw = o.querySelector("#a_newpw").value;
+    const d = collect();
+    if (pw) { if (pw.length < 6) { msg("The new password needs at least 6 characters."); return null; } d.adminHash = await sha(pw); o.querySelector("#a_newpw").value = ""; }
+    DATA = d; render(DATA); return d;
+  };
+  o.querySelector("#padd").onclick = () => o.querySelector("#plist").insertAdjacentHTML("beforeend", prodHTML({name: "New product", tag: "", price: "", tanks: 1, brine: false, features: []}));
+  o.addEventListener("click", e => { if (e.target.classList.contains("prm")) e.target.closest(".pblock").remove(); });
+  o.querySelector("#b_close").onclick = () => o.remove();
+  o.querySelector("#b_apply").onclick = async () => { if (await apply()) msg("Preview updated. Not saved for visitors yet: press Publish to GitHub."); };
+  o.querySelector("#b_dl").onclick = async () => {
+    const d = await apply(); if (!d) return;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], {type: "application/json"})); a.download = "data.json"; a.click();
+    msg("data.json downloaded. Upload it to your GitHub repository next to index.html.");
+  };
+  o.querySelector("#b_pub").onclick = async () => {
+    const d = await apply(); if (!d) return;
+    const owner = v("g_owner"), repo = v("g_repo"), branch = v("g_branch") || "main", token = v("g_token");
+    if (!owner || !repo || !token) { msg("Enter your GitHub username, repository name and token first."); return; }
+    if (o.querySelector("#g_rem").checked) store.set({owner, repo, branch, token}); else store.clear();
+    msg("Publishing…");
+    const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data.json`;
+    const H = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"};
+    try {
+      let sha1; const r0 = await fetch(api + "?ref=" + encodeURIComponent(branch), {headers: H});
+      if (r0.ok) sha1 = (await r0.json()).sha; else if (r0.status !== 404) throw new Error(r0.status === 401 ? "GitHub did not accept the token." : "GitHub returned error " + r0.status + ".");
+      const body = {message: "Update website content", branch, content: btoa(unescape(encodeURIComponent(JSON.stringify(d, null, 2))))}; if (sha1) body.sha = sha1;
+      const r = await fetch(api, {method: "PUT", headers: H, body: JSON.stringify(body)});
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? "GitHub refused the save. Check that the token can write to this repository." : "GitHub returned error " + r.status + ".");
+      msg("Published. The live site updates in about 1 to 2 minutes.");
+    } catch (err) { msg(err.message || "Could not reach GitHub."); }
+  };
+}
+
+/* ===== Fliers (built from the same details as the website) ===== */
+const FT = tank.replace('width="78" height="210"','width="86" height="250"').replace('var(--tank)','#1F6FD0');
+const FB = brine.replace('width="74" height="100"','width="90" height="120"').replace('var(--tank)','#1F6FD0');
+const FF = "font-family:Inter,Arial,sans-serif;";
+const fLabel = t => `<div style="font-size:14px;font-weight:800;letter-spacing:1.5px;color:#1F6FD0;margin-bottom:12px">${t}</div>`;
+function flFoot(C){
+  const k = C.contact;
+  const L = [k.phone && "Call: " + k.phone, k.viber && "Viber: " + k.viber, k.email, k.facebook && k.facebook.replace(/^https?:\/\/(www\.)?/, ""), k.address].filter(Boolean).map(esc);
+  return `<div style="background:#0B3C6F;color:#fff;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;${FF}"><div style="font-size:22px;font-weight:800">${esc(C.companyName)}</div><div style="font-size:15px;line-height:1.6;text-align:right">${L.join("<br>")}</div></div>`;
+}
+function flier1(C){
+  const chips = C.benefits.slice(0,3).map(b => `<div style="flex:1;background:#E8F4FB;border-radius:12px;padding:16px;font-size:15px;font-weight:600;color:#0B3C6F;line-height:1.4">${esc(b.title)}</div>`).join("");
+  const who = C.who.map(w => `<div style="display:flex;gap:10px;font-size:18px;line-height:1.35"><span style="flex:none;width:9px;height:9px;background:#1F6FD0;margin-top:8px"></span><span>${esc(w)}</span></div>`).join("");
+  const comb = C.stages.map(s => `<li>${esc(s.title)}</li>`).join("");
+  return `<div class="flier" style="width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;${FF}color:#1a2433;overflow:hidden">
+  <div style="background:#0B3C6F;color:#fff;padding:44px 48px 36px"><div style="font-size:14px;font-weight:600;letter-spacing:2px;color:#7FD3F5">COMPLETE WHOLE-HOUSE SOLUTION</div><div style="margin:12px 0 14px;font:800 50px/1.07 Sora,Arial,sans-serif">${esc(C.headline)}</div><div style="font-size:18px;line-height:1.5;max-width:640px">${esc(C.subheadline)}</div></div>
+  <div style="display:flex;gap:36px;padding:36px 48px 0;align-items:center"><div style="display:flex;gap:14px;align-items:flex-end">${FT}${FT}${FB}</div><div style="flex:1">${fLabel("WHAT IT COMBINES")}<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6">${comb}</ul></div></div>
+  <div style="display:flex;gap:14px;padding:32px 48px 0">${chips}</div>
+  <div style="padding:32px 48px 0;flex:1">${fLabel("PERFECT FOR")}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 40px">${who}</div></div>
+  ${flFoot(C)}</div>`;
+}
+function flier2(C){
+  const cards = C.products.slice(0,2).map(p => `<div style="flex:1;border:2px solid #D5E6F2;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#1F6FD0">${esc(p.tag).toUpperCase()}</div>
+    <div style="font:800 25px/1.15 Sora,Arial,sans-serif">${esc(p.name)}</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;height:260px">${FT.repeat(p.tanks || 1)}${p.brine ? FB : ""}</div>
+    <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.5">${p.features.map(f => `<li style="margin-bottom:6px">${esc(f)}</li>`).join("")}</ul>
+    <div style="margin-top:auto;background:#0B3C6F;color:#fff;border-radius:10px;padding:14px;text-align:center;font-size:20px;font-weight:800">${p.price ? esc(p.price) : "Ask for a quote"}</div></div>`).join("");
+  return `<div class="flier" style="width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;${FF}color:#1a2433;overflow:hidden">
+  <div style="padding:44px 48px 24px"><div style="font-size:14px;font-weight:600;letter-spacing:2px;color:#1F6FD0">WATER FILTRATION SET-UPS</div><div style="margin:10px 0;font:800 42px/1.1 Sora,Arial,sans-serif;color:#0B3C6F">Choose the set-up that fits your home.</div><div style="font-size:17px;line-height:1.5">Heavy-duty FRP systems for deep well, municipal and other water supplies. Ask us which one is right for you.</div></div>
+  <div style="display:flex;gap:20px;padding:0 48px;flex:1">${cards}</div>
+  <div style="padding:22px 48px;font-size:14px;color:#3b4a5f">Perfect for ${esc(C.who.slice(0,4).join(", ").toLowerCase())}.</div>
+  ${flFoot(C)}</div>`;
+}
+const loadH2C = () => window.html2canvas ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = res; s.onerror = () => rej(new Error("offline")); document.head.appendChild(s); });
+function openFliers(){
+  if (document.querySelector(".ov")) return;
+  const C = DATA, list = [["Flier 1: Whole-house solution", flier1(C), "whole-house-flier"], ["Flier 2: Set-ups", flier2(C), "set-ups-flier"]];
+  const o = overlay(`<h2>Our fliers</h2><p class="hint noprint">Download an image to share on Viber or Facebook, or a PDF to print. For the PDF, choose “Save as PDF” as the printer, and turn on background graphics if colors are missing.</p>`
+    + list.map((f, i) => `<div class="fitem" data-i="${i}"><div class="bar2 noprint" style="margin:18px 0 8px"><strong style="align-self:center;margin-right:auto">${f[0]}</strong><button class="btn dpng" type="button">Download image (PNG)</button><button class="btn ghost dpdf" type="button">Download PDF</button></div><div class="flwrap">${f[1]}</div></div>`).join("")
+    + `<div class="msg noprint" id="fmsg" role="status"></div><div class="bar2 noprint"><button class="btn ghost" id="fclose" type="button">Close</button></div>`);
+  const msg = t => o.querySelector("#fmsg").textContent = t;
+  const fit = () => o.querySelectorAll(".flwrap").forEach(w => { const s = Math.min(1, w.parentElement.clientWidth / 794); w.style.width = 794 * s + "px"; w.style.height = 1123 * s + "px"; w.firstElementChild.style.transform = "scale(" + s + ")"; });
+  fit(); window.addEventListener("resize", fit);
+  const close = () => { window.removeEventListener("resize", fit); o.remove(); };
+  o.querySelector("#fclose").onclick = close;
+  o.querySelectorAll(".fitem").forEach(item => {
+    const i = +item.dataset.i;
+    item.querySelector(".dpdf").onclick = () => {
+      const w = item.querySelector(".flwrap"); w.classList.add("pr");
+      window.onafterprint = () => { w.classList.remove("pr"); window.onafterprint = null; };
+      window.print();
+    };
+    item.querySelector(".dpng").onclick = async () => {
+      msg("Preparing image…");
+      try {
+        await loadH2C();
+        const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0"; box.innerHTML = list[i][1]; document.body.appendChild(box);
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const cv = await html2canvas(box.firstElementChild, {scale: 2, backgroundColor: "#ffffff"});
+        box.remove();
+        cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = (C.companyName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "company") + "-" + list[i][2] + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); msg("Image downloaded."); });
+      } catch (e) { msg("Could not create the image. Check your internet connection, or use Download PDF."); }
+    };
+  });
+}
+$("openFliers").onclick = openFliers;
+</script>
+</body>
+</html>
