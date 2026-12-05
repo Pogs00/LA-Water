@@ -66,6 +66,22 @@ nav a:hover{text-decoration:underline}
 footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}nav a{padding:12px 8px}section{padding:48px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ov{position:fixed;inset:0;z-index:100;background:rgba(5,15,22,.75);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.ov[hidden]{display:none}
+.panel{max-width:820px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:14px;padding:22px}
+.panel.sm{max-width:380px;margin-top:12vh}
+.panel h2{font-size:24px}.panel h3{font-size:18px;margin:22px 0 8px}
+.panel label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.panel input[type=text],.panel input[type=password],.panel input[type=number],.panel textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.panel textarea{min-height:90px}
+.panel .hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.pblock{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:#B3261E;border-color:#B3261E}
+.msg{margin-top:14px;font-weight:600;min-height:24px}
 </style>
 </head>
 <body>
@@ -177,38 +193,157 @@ const CONFIG = {
 };
 /* ============================ end of editable block ============================ */
 
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
 const tank = '<svg width="78" height="210" viewBox="0 0 86 250" role="img" aria-label="FRP tank"><rect x="22" y="4" width="42" height="14" rx="3" fill="#0A3D62"/><rect x="10" y="18" width="66" height="196" rx="33" fill="var(--tank)"/><rect x="26" y="70" width="34" height="46" rx="3" fill="#fff" opacity=".85"/><rect x="14" y="214" width="58" height="26" rx="4" fill="#1a2433"/></svg>';
 const brine = '<svg width="74" height="100" viewBox="0 0 90 120" role="img" aria-label="Brine tank"><rect x="4" y="4" width="82" height="14" rx="4" fill="#1a2433"/><rect x="8" y="18" width="74" height="96" rx="8" fill="var(--tank)"/></svg>';
-const C = CONFIG;
-document.title = C.companyName + " | Water Filtration and Softening";
-$("brand").textContent = C.companyName;
-$("headline").textContent = C.headline;
-$("sub").textContent = C.subheadline;
-$("foot").textContent = "© " + new Date().getFullYear() + " " + C.companyName + ". All rights reserved.";
-if (C.announcement) { $("announce").textContent = C.announcement; $("announce").hidden = false; }
-$("art").innerHTML = tank + tank + brine;
-$("benefitList").innerHTML = C.benefits.map(b => `<div class="card"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`).join("");
-$("productList").innerHTML = C.products.map(p => `
-  <article class="card prod">
-    <div class="tag">${esc(p.tag)}</div>
-    <h3>${esc(p.name)}</h3>
+let DATA = clone(CONFIG);
+
+function render(C){
+  document.title = C.companyName + " | Water Filtration and Softening";
+  $("brand").textContent = C.companyName;
+  $("headline").textContent = C.headline;
+  $("sub").textContent = C.subheadline;
+  $("foot").textContent = "© " + new Date().getFullYear() + " " + C.companyName + ". All rights reserved.";
+  $("announce").textContent = C.announcement; $("announce").hidden = !C.announcement;
+  $("art").innerHTML = tank + tank + brine;
+  $("benefitList").innerHTML = C.benefits.map(b => `<div class="card"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`).join("");
+  $("productList").innerHTML = C.products.map(p => `
+    <article class="card prod"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.name)}</h3>
     <div class="vis">${tank.repeat(p.tanks || 1)}${p.brine ? brine : ""}</div>
     <ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
     <div class="price">${p.price ? esc(p.price) : "Ask for a quote"}</div>
-    <a class="btn" href="#contact">Inquire about this set-up</a>
-  </article>`).join("");
-$("stageList").innerHTML = C.stages.map(s => `<div class="card stage"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
-$("whoList").innerHTML = C.who.map(w => `<li>${esc(w)}</li>`).join("");
-$("stepList").innerHTML = C.steps.map(s => `<li><div><strong>${esc(s.title)}</strong><br><span style="color:var(--muted)">${esc(s.text)}</span></div></li>`).join("");
-const k = C.contact, btns = [];
-if (k.phone) btns.push(`<a class="btn" href="tel:${esc(k.phone.replace(/[^\d+]/g,''))}">Call ${esc(k.phone)}</a>`);
-if (k.viber) btns.push(`<a class="btn alt" href="viber://chat?number=${encodeURIComponent(k.viber.replace(/[^\d+]/g,''))}">Message on Viber</a>`);
-if (k.email) btns.push(`<a class="btn alt" href="mailto:${esc(k.email)}">Email us</a>`);
-if (k.facebook) btns.push(`<a class="btn alt" href="${esc(k.facebook)}" rel="noopener">Facebook page</a>`);
-$("contactBtns").innerHTML = btns.length ? btns.join("") : '<p class="todo">Contact buttons will appear here once you add your phone, Viber, email or Facebook link in the editable block.</p>';
-$("addr").textContent = k.address;
+    <a class="btn" href="#contact">Inquire about this set-up</a></article>`).join("");
+  $("stageList").innerHTML = C.stages.map(s => `<div class="card stage"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
+  $("whoList").innerHTML = C.who.map(w => `<li>${esc(w)}</li>`).join("");
+  $("stepList").innerHTML = C.steps.map(s => `<li><div><strong>${esc(s.title)}</strong><br><span style="color:var(--muted)">${esc(s.text)}</span></div></li>`).join("");
+  const k = C.contact, btns = [];
+  if (k.phone) btns.push(`<a class="btn" href="tel:${esc(k.phone.replace(/[^\d+]/g,''))}">Call ${esc(k.phone)}</a>`);
+  if (k.viber) btns.push(`<a class="btn alt" href="viber://chat?number=${encodeURIComponent(k.viber.replace(/[^\d+]/g,''))}">Message on Viber</a>`);
+  if (k.email) btns.push(`<a class="btn alt" href="mailto:${esc(k.email)}">Email us</a>`);
+  if (k.facebook) btns.push(`<a class="btn alt" href="${esc(k.facebook)}" rel="noopener">Facebook page</a>`);
+  $("contactBtns").innerHTML = btns.length ? btns.join("") : '<p class="todo">Contact buttons will appear here once contact details are added.</p>';
+  $("addr").textContent = k.address || "";
+}
+render(DATA);
+/* Load saved content (data.json) published by the admin panel, if it exists */
+fetch("data.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.companyName) { DATA = Object.assign(clone(CONFIG), j); render(DATA); }
+}).catch(() => {});
+
+/* ===== Hidden admin: click the company name 5 times ===== */
+const DEFAULT_HASH = "340e6ae5b5f2b86e54ccc312ddeaa48892ebce0ba7e3fdeeb670d0399cf87289";
+const sha = async s => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("wfs-salt:" + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); };
+const lines = t => t.split("\n").map(x => x.trim()).filter(Boolean);
+const toPairs = a => a.map(x => x.title + " | " + x.text).join("\n");
+const fromPairs = t => lines(t).map(l => { const i = l.indexOf("|"); return i < 0 ? {title: l, text: ""} : {title: l.slice(0,i).trim(), text: l.slice(i+1).trim()}; });
+const store = { get(){ try { return JSON.parse(localStorage.getItem("wfs_gh") || "{}"); } catch(e){ return {}; } }, set(v){ try { localStorage.setItem("wfs_gh", JSON.stringify(v)); } catch(e){} }, clear(){ try { localStorage.removeItem("wfs_gh"); } catch(e){} } };
+
+let clicks = 0, timer;
+$("brand").addEventListener("click", e => {
+  e.preventDefault(); window.scrollTo({top: 0});
+  clicks++; clearTimeout(timer); timer = setTimeout(() => clicks = 0, 3000);
+  if (clicks >= 5) { clicks = 0; openLogin(); }
+});
+
+function overlay(inner, small){
+  const o = document.createElement("div"); o.className = "ov"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true");
+  o.innerHTML = `<div class="panel${small ? " sm" : ""}">${inner}</div>`; document.body.appendChild(o); return o;
+}
+function openLogin(){
+  if (document.querySelector(".ov")) return;
+  const o = overlay(`<h2>Admin sign in</h2><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><div class="msg" id="lmsg" role="status"></div><div class="bar2"><button class="btn" id="lgo">Sign in</button><button class="btn ghost" id="lno">Cancel</button></div>`, true);
+  const pw = o.querySelector("#pw"); pw.focus();
+  const go = async () => {
+    const h = await sha(pw.value);
+    if (h === (DATA.adminHash || DEFAULT_HASH)) { o.remove(); openAdmin(); }
+    else { o.querySelector("#lmsg").textContent = "Wrong password. Try again."; pw.value = ""; }
+  };
+  o.querySelector("#lgo").onclick = go; o.querySelector("#lno").onclick = () => o.remove();
+  pw.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+}
+
+function prodHTML(p){
+  return `<div class="pblock"><div class="row"><div><label>Product name</label><input type="text" class="pn" value="${esc(p.name)}"></div><div><label>Label above name</label><input type="text" class="pt" value="${esc(p.tag)}"></div><div><label>Price (leave empty for “Ask for a quote”)</label><input type="text" class="pp" value="${esc(p.price)}"></div><div><label>Number of tanks drawn (1 to 4)</label><input type="number" class="pk" min="1" max="4" value="${p.tanks || 1}"></div></div>
+  <label><input type="checkbox" class="pb"${p.brine ? " checked" : ""}> Show brine tank</label>
+  <label>Features (one per line)</label><textarea class="pf">${esc(p.features.join("\n"))}</textarea>
+  <div class="bar2"><button type="button" class="btn danger prm">Remove this product</button></div></div>`;
+}
+function openAdmin(){
+  const C = DATA, k = C.contact, g = store.get();
+  const loc = location.hostname.endsWith(".github.io") ? {owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || ""} : {owner: "", repo: ""};
+  const o = overlay(`
+  <h2>Admin: edit your website</h2>
+  <p class="hint">Change the details, press “Apply preview” to check them, then “Publish to GitHub”.</p>
+  <h3>Business</h3>
+  <label>Company name</label><input type="text" id="a_name" value="${esc(C.companyName)}">
+  <label>Announcement banner (leave empty to hide)</label><input type="text" id="a_ann" value="${esc(C.announcement)}">
+  <label>Headline</label><input type="text" id="a_head" value="${esc(C.headline)}">
+  <label>Sub-headline</label><textarea id="a_sub">${esc(C.subheadline)}</textarea>
+  <h3>Contact information</h3>
+  <div class="row"><div><label>Phone</label><input type="text" id="a_phone" value="${esc(k.phone)}"></div><div><label>Viber number</label><input type="text" id="a_viber" value="${esc(k.viber)}"></div><div><label>Email</label><input type="text" id="a_email" value="${esc(k.email)}"></div><div><label>Facebook page link</label><input type="text" id="a_fb" value="${esc(k.facebook)}"></div></div>
+  <label>Address</label><input type="text" id="a_addr" value="${esc(k.address)}">
+  <h3>Products</h3><div id="plist">${C.products.map(prodHTML).join("")}</div>
+  <button type="button" class="btn ghost" id="padd">Add a product</button>
+  <h3>Page sections</h3>
+  <label>Benefits (one per line: Title | Description)</label><textarea id="a_ben">${esc(toPairs(C.benefits))}</textarea>
+  <label>How it works (one per line: Title | Description)</label><textarea id="a_stg">${esc(toPairs(C.stages))}</textarea>
+  <label>Who we serve (one per line)</label><textarea id="a_who">${esc(C.who.join("\n"))}</textarea>
+  <label>Our process (one per line: Title | Description)</label><textarea id="a_stp">${esc(toPairs(C.steps))}</textarea>
+  <h3>Publish settings</h3>
+  <p class="hint">To save changes for all visitors, this page writes a file called data.json to your GitHub repository. Create a token at GitHub, Settings, Developer settings, Fine-grained tokens, limited to this one repository with Contents set to Read and write.</p>
+  <div class="row"><div><label>GitHub username</label><input type="text" id="g_owner" value="${esc(g.owner || loc.owner)}"></div><div><label>Repository name</label><input type="text" id="g_repo" value="${esc(g.repo || loc.repo)}"></div><div><label>Branch (usually main)</label><input type="text" id="g_branch" value="${esc(g.branch || "main")}"></div></div>
+  <label>GitHub token</label><input type="password" id="g_token" value="${esc(g.token || "")}" autocomplete="off">
+  <label><input type="checkbox" id="g_rem"${g.token ? " checked" : ""}> Remember the token on this device only</label>
+  <h3>Change admin password</h3>
+  <label>New password (at least 6 characters)</label><input type="password" id="a_newpw" autocomplete="new-password">
+  <div class="msg" id="amsg" role="status"></div>
+  <div class="bar2"><button class="btn ghost" id="b_apply">Apply preview</button><button class="btn" id="b_pub">Publish to GitHub</button><button class="btn ghost" id="b_dl">Download data.json</button><button class="btn ghost" id="b_close">Close</button></div>`);
+  const msg = t => o.querySelector("#amsg").textContent = t;
+  const v = id => o.querySelector("#" + id).value.trim();
+  const collect = () => {
+    const d = {companyName: v("a_name") || "Your Company Name", announcement: v("a_ann"), headline: v("a_head"), subheadline: v("a_sub"),
+      contact: {phone: v("a_phone"), viber: v("a_viber"), email: v("a_email"), facebook: v("a_fb"), address: v("a_addr")},
+      benefits: fromPairs(v("a_ben")), stages: fromPairs(v("a_stg")), who: lines(v("a_who")), steps: fromPairs(v("a_stp")),
+      products: [...o.querySelectorAll(".pblock")].map(b => ({name: b.querySelector(".pn").value.trim(), tag: b.querySelector(".pt").value.trim(), price: b.querySelector(".pp").value.trim(), tanks: Math.max(1, Math.min(4, parseInt(b.querySelector(".pk").value) || 1)), brine: b.querySelector(".pb").checked, features: lines(b.querySelector(".pf").value)}))};
+    if (DATA.adminHash) d.adminHash = DATA.adminHash;
+    return d;
+  };
+  const apply = async () => {
+    const pw = o.querySelector("#a_newpw").value;
+    const d = collect();
+    if (pw) { if (pw.length < 6) { msg("The new password needs at least 6 characters."); return null; } d.adminHash = await sha(pw); o.querySelector("#a_newpw").value = ""; }
+    DATA = d; render(DATA); return d;
+  };
+  o.querySelector("#padd").onclick = () => o.querySelector("#plist").insertAdjacentHTML("beforeend", prodHTML({name: "New product", tag: "", price: "", tanks: 1, brine: false, features: []}));
+  o.addEventListener("click", e => { if (e.target.classList.contains("prm")) e.target.closest(".pblock").remove(); });
+  o.querySelector("#b_close").onclick = () => o.remove();
+  o.querySelector("#b_apply").onclick = async () => { if (await apply()) msg("Preview updated. Not saved for visitors yet: press Publish to GitHub."); };
+  o.querySelector("#b_dl").onclick = async () => {
+    const d = await apply(); if (!d) return;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], {type: "application/json"})); a.download = "data.json"; a.click();
+    msg("data.json downloaded. Upload it to your GitHub repository next to index.html.");
+  };
+  o.querySelector("#b_pub").onclick = async () => {
+    const d = await apply(); if (!d) return;
+    const owner = v("g_owner"), repo = v("g_repo"), branch = v("g_branch") || "main", token = v("g_token");
+    if (!owner || !repo || !token) { msg("Enter your GitHub username, repository name and token first."); return; }
+    if (o.querySelector("#g_rem").checked) store.set({owner, repo, branch, token}); else store.clear();
+    msg("Publishing…");
+    const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data.json`;
+    const H = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"};
+    try {
+      let sha1; const r0 = await fetch(api + "?ref=" + encodeURIComponent(branch), {headers: H});
+      if (r0.ok) sha1 = (await r0.json()).sha; else if (r0.status !== 404) throw new Error(r0.status === 401 ? "GitHub did not accept the token." : "GitHub returned error " + r0.status + ".");
+      const body = {message: "Update website content", branch, content: btoa(unescape(encodeURIComponent(JSON.stringify(d, null, 2))))}; if (sha1) body.sha = sha1;
+      const r = await fetch(api, {method: "PUT", headers: H, body: JSON.stringify(body)});
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? "GitHub refused the save. Check that the token can write to this repository." : "GitHub returned error " + r.status + ".");
+      msg("Published. The live site updates in about 1 to 2 minutes.");
+    } catch (err) { msg(err.message || "Could not reach GitHub."); }
+  };
+}
 </script>
 </body>
 </html>
