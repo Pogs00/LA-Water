@@ -82,6 +82,21 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.danger{background:transparent;color:#B3261E;border-color:#B3261E}
 .msg{margin-top:14px;font-weight:600;min-height:24px}
+
+.fsec{background:var(--surface)}
+.flwrap{overflow:hidden;border:1px solid var(--line);margin:0 auto;background:#fff}
+.flier{transform-origin:top left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.flier *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+ body>*:not(.ov){display:none!important}
+ .ov{position:static!important;background:none!important;padding:0!important;overflow:visible!important}
+ .panel{max-width:none!important;padding:0!important;background:none!important;margin:0!important}
+ .noprint,.flwrap:not(.pr),.panel>h2{display:none!important}
+ .fitem:not(:has(.pr)){display:none!important}
+ .flwrap.pr{width:794px!important;height:1123px!important;border:0;margin:0}
+ .flwrap.pr .flier{transform:none!important}
+ @page{size:A4;margin:0}
+}
 </style>
 </head>
 <body>
@@ -89,7 +104,7 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <div class="bar" id="announce" hidden></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" id="brand"></a>
-  <nav aria-label="Main"><a href="#products">Products</a><a href="#how">How it works</a><a href="#who">Who we serve</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#products">Products</a><a href="#how">How it works</a><a href="#who">Who we serve</a><a href="#fliers">Fliers</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -128,6 +143,12 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <section id="process"><div class="wrap">
   <h2>How we work with you</h2>
   <ol class="steps" id="stepList"></ol>
+</div></section>
+
+<section id="fliers" class="fsec"><div class="wrap">
+  <h2>Download our fliers</h2>
+  <p class="lead">Print-ready fliers with our set-ups and contact details. Save them as an image or PDF to share or print.</p>
+  <button class="btn" id="openFliers" type="button">View and download fliers</button>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -344,6 +365,74 @@ function openAdmin(){
     } catch (err) { msg(err.message || "Could not reach GitHub."); }
   };
 }
+
+/* ===== Fliers (built from the same details as the website) ===== */
+const FT = tank.replace('width="78" height="210"','width="86" height="250"').replace('var(--tank)','#1F6FD0');
+const FB = brine.replace('width="74" height="100"','width="90" height="120"').replace('var(--tank)','#1F6FD0');
+const FF = "font-family:Inter,Arial,sans-serif;";
+const fLabel = t => `<div style="font-size:14px;font-weight:800;letter-spacing:1.5px;color:#1F6FD0;margin-bottom:12px">${t}</div>`;
+function flFoot(C){
+  const k = C.contact;
+  const L = [k.phone && "Call: " + k.phone, k.viber && "Viber: " + k.viber, k.email, k.facebook && k.facebook.replace(/^https?:\/\/(www\.)?/, ""), k.address].filter(Boolean).map(esc);
+  return `<div style="background:#0B3C6F;color:#fff;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;${FF}"><div style="font-size:22px;font-weight:800">${esc(C.companyName)}</div><div style="font-size:15px;line-height:1.6;text-align:right">${L.join("<br>")}</div></div>`;
+}
+function flier1(C){
+  const chips = C.benefits.slice(0,3).map(b => `<div style="flex:1;background:#E8F4FB;border-radius:12px;padding:16px;font-size:15px;font-weight:600;color:#0B3C6F;line-height:1.4">${esc(b.title)}</div>`).join("");
+  const who = C.who.map(w => `<div style="display:flex;gap:10px;font-size:18px;line-height:1.35"><span style="flex:none;width:9px;height:9px;background:#1F6FD0;margin-top:8px"></span><span>${esc(w)}</span></div>`).join("");
+  const comb = C.stages.map(s => `<li>${esc(s.title)}</li>`).join("");
+  return `<div class="flier" style="width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;${FF}color:#1a2433;overflow:hidden">
+  <div style="background:#0B3C6F;color:#fff;padding:44px 48px 36px"><div style="font-size:14px;font-weight:600;letter-spacing:2px;color:#7FD3F5">COMPLETE WHOLE-HOUSE SOLUTION</div><div style="margin:12px 0 14px;font:800 50px/1.07 Sora,Arial,sans-serif">${esc(C.headline)}</div><div style="font-size:18px;line-height:1.5;max-width:640px">${esc(C.subheadline)}</div></div>
+  <div style="display:flex;gap:36px;padding:36px 48px 0;align-items:center"><div style="display:flex;gap:14px;align-items:flex-end">${FT}${FT}${FB}</div><div style="flex:1">${fLabel("WHAT IT COMBINES")}<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6">${comb}</ul></div></div>
+  <div style="display:flex;gap:14px;padding:32px 48px 0">${chips}</div>
+  <div style="padding:32px 48px 0;flex:1">${fLabel("PERFECT FOR")}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 40px">${who}</div></div>
+  ${flFoot(C)}</div>`;
+}
+function flier2(C){
+  const cards = C.products.slice(0,2).map(p => `<div style="flex:1;border:2px solid #D5E6F2;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#1F6FD0">${esc(p.tag).toUpperCase()}</div>
+    <div style="font:800 25px/1.15 Sora,Arial,sans-serif">${esc(p.name)}</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;height:260px">${FT.repeat(p.tanks || 1)}${p.brine ? FB : ""}</div>
+    <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.5">${p.features.map(f => `<li style="margin-bottom:6px">${esc(f)}</li>`).join("")}</ul>
+    <div style="margin-top:auto;background:#0B3C6F;color:#fff;border-radius:10px;padding:14px;text-align:center;font-size:20px;font-weight:800">${p.price ? esc(p.price) : "Ask for a quote"}</div></div>`).join("");
+  return `<div class="flier" style="width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;${FF}color:#1a2433;overflow:hidden">
+  <div style="padding:44px 48px 24px"><div style="font-size:14px;font-weight:600;letter-spacing:2px;color:#1F6FD0">WATER FILTRATION SET-UPS</div><div style="margin:10px 0;font:800 42px/1.1 Sora,Arial,sans-serif;color:#0B3C6F">Choose the set-up that fits your home.</div><div style="font-size:17px;line-height:1.5">Heavy-duty FRP systems for deep well, municipal and other water supplies. Ask us which one is right for you.</div></div>
+  <div style="display:flex;gap:20px;padding:0 48px;flex:1">${cards}</div>
+  <div style="padding:22px 48px;font-size:14px;color:#3b4a5f">Perfect for ${esc(C.who.slice(0,4).join(", ").toLowerCase())}.</div>
+  ${flFoot(C)}</div>`;
+}
+const loadH2C = () => window.html2canvas ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = res; s.onerror = () => rej(new Error("offline")); document.head.appendChild(s); });
+function openFliers(){
+  if (document.querySelector(".ov")) return;
+  const C = DATA, list = [["Flier 1: Whole-house solution", flier1(C), "whole-house-flier"], ["Flier 2: Set-ups", flier2(C), "set-ups-flier"]];
+  const o = overlay(`<h2>Our fliers</h2><p class="hint noprint">Download an image to share on Viber or Facebook, or a PDF to print. For the PDF, choose “Save as PDF” as the printer, and turn on background graphics if colors are missing.</p>`
+    + list.map((f, i) => `<div class="fitem" data-i="${i}"><div class="bar2 noprint" style="margin:18px 0 8px"><strong style="align-self:center;margin-right:auto">${f[0]}</strong><button class="btn dpng" type="button">Download image (PNG)</button><button class="btn ghost dpdf" type="button">Download PDF</button></div><div class="flwrap">${f[1]}</div></div>`).join("")
+    + `<div class="msg noprint" id="fmsg" role="status"></div><div class="bar2 noprint"><button class="btn ghost" id="fclose" type="button">Close</button></div>`);
+  const msg = t => o.querySelector("#fmsg").textContent = t;
+  const fit = () => o.querySelectorAll(".flwrap").forEach(w => { const s = Math.min(1, w.parentElement.clientWidth / 794); w.style.width = 794 * s + "px"; w.style.height = 1123 * s + "px"; w.firstElementChild.style.transform = "scale(" + s + ")"; });
+  fit(); window.addEventListener("resize", fit);
+  const close = () => { window.removeEventListener("resize", fit); o.remove(); };
+  o.querySelector("#fclose").onclick = close;
+  o.querySelectorAll(".fitem").forEach(item => {
+    const i = +item.dataset.i;
+    item.querySelector(".dpdf").onclick = () => {
+      const w = item.querySelector(".flwrap"); w.classList.add("pr");
+      window.onafterprint = () => { w.classList.remove("pr"); window.onafterprint = null; };
+      window.print();
+    };
+    item.querySelector(".dpng").onclick = async () => {
+      msg("Preparing image…");
+      try {
+        await loadH2C();
+        const box = document.createElement("div"); box.style.cssText = "position:fixed;left:-10000px;top:0"; box.innerHTML = list[i][1]; document.body.appendChild(box);
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const cv = await html2canvas(box.firstElementChild, {scale: 2, backgroundColor: "#ffffff"});
+        box.remove();
+        cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = (C.companyName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "company") + "-" + list[i][2] + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); msg("Image downloaded."); });
+      } catch (e) { msg("Could not create the image. Check your internet connection, or use Download PDF."); }
+    };
+  });
+}
+$("openFliers").onclick = openFliers;
 </script>
 </body>
 </html>
