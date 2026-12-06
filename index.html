@@ -95,7 +95,7 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 .panel input[type=text],.panel input[type=password],.panel input[type=number],.panel textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .panel textarea{min-height:90px}
 .panel .hint{font-size:13px;color:var(--muted);margin:4px 0 0}
-.pblock{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.pblock,.gblock{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
 .bar2{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -407,14 +407,14 @@ function openAdmin(){
   const drawL = () => { o.querySelector("#lprev").innerHTML = logoHTML({logo}) + `<span style="color:#fff;font:800 19px Sora,Arial,sans-serif;margin-left:10px">${esc(v("a_name") || "Your Company Name")}</span>`; };
   let gal = (C.gallery || []).filter(x => x && SAFE_IMG.test(x.src || "")).map(x => ({src: x.src, caption: x.caption || ""}));
   const drawG = () => {
-    o.querySelector("#glist").innerHTML = gal.map((x, i) => `<div class="pblock" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="${x.src}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:6px;flex:none"><div style="flex:1;min-width:180px"><label for="gc${i}" style="margin-top:0">Caption (optional)</label><input type="text" id="gc${i}" class="gcap" data-i="${i}" value="${esc(x.caption)}"></div><div class="bar2" style="margin:0"><button type="button" class="btn ghost gup" data-i="${i}" aria-label="Move earlier">&#8593;</button><button type="button" class="btn ghost gdn" data-i="${i}" aria-label="Move later">&#8595;</button><button type="button" class="btn ghost grepb" data-i="${i}">Replace</button><button type="button" class="btn danger grm" data-i="${i}">Remove</button></div></div>`).join("");
+    o.querySelector("#glist").innerHTML = gal.map((x, i) => `<div class="gblock" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="${x.src}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:6px;flex:none"><div style="flex:1;min-width:180px"><label for="gc${i}" style="margin-top:0">Caption (optional)</label><input type="text" id="gc${i}" class="gcap" data-i="${i}" value="${esc(x.caption)}"></div><div class="bar2" style="margin:0"><button type="button" class="btn ghost gup" data-i="${i}" aria-label="Move earlier">&#8593;</button><button type="button" class="btn ghost gdn" data-i="${i}" aria-label="Move later">&#8595;</button><button type="button" class="btn ghost grepb" data-i="${i}">Replace</button><button type="button" class="btn danger grm" data-i="${i}">Remove</button></div></div>`).join("");
   };
   const collect = () => {
     const d = {companyName: v("a_name") || "Your Company Name", logo, announcement: v("a_ann"), headline: v("a_head"), subheadline: v("a_sub"),
       contact: {phone: v("a_phone"), viber: v("a_viber"), email: v("a_email"), facebook: v("a_fb"), address: v("a_addr")},
       gallery: gal.map(x => ({src: x.src, caption: x.caption.trim()})),
       benefits: fromPairs(v("a_ben")), stages: fromPairs(v("a_stg")), who: lines(v("a_who")), steps: fromPairs(v("a_stp")),
-      products: [...o.querySelectorAll(".pblock")].map(b => ({name: b.querySelector(".pn").value.trim(), tag: b.querySelector(".pt").value.trim(), price: b.querySelector(".pp").value.trim(), tanks: Math.max(1, Math.min(4, parseInt(b.querySelector(".pk").value) || 1)), brine: b.querySelector(".pb").checked, features: lines(b.querySelector(".pf").value)}))};
+      products: [...o.querySelectorAll("#plist .pblock")].map(b => ({name: b.querySelector(".pn").value.trim(), tag: b.querySelector(".pt").value.trim(), price: b.querySelector(".pp").value.trim(), tanks: Math.max(1, Math.min(4, parseInt(b.querySelector(".pk").value) || 1)), brine: b.querySelector(".pb").checked, features: lines(b.querySelector(".pf").value)}))};
     if (DATA.adminHash) d.adminHash = DATA.adminHash;
     return d;
   };
