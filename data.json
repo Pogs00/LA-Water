@@ -91,7 +91,7 @@
       "tag": "Heavy-duty multimedia",
       "price": "",
       "tanks": 1,
-      "brine": false,
+      "brine": true,
       "features": [
         "Single GAC filtration tank",
         "Manual control",
@@ -99,5 +99,6 @@
         "2 pcs wrench and 4 pcs filter cartridges"
       ]
     }
-  ]
+  ],
+  "adminHash": "7d58ced8997550653431c56db01de72d2b73b564121e003d869986fa2a24091c"
 }
